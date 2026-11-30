@@ -19,7 +19,8 @@ export const env = {
   port: Number(process.env.PORT || 5000),
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd: (process.env.NODE_ENV || 'development') === 'production',
-  clientUrl: process.env.CLIENT_URL || 'http://localhost:5173',
+  // Trailing slash stripped: browsers send Origin without it, so CORS would never match.
+  clientUrl: (process.env.CLIENT_URL || 'http://localhost:5173').replace(/\/+$/, ''),
 
   mongoUri: required('MONGODB_URI', 'mongodb://127.0.0.1:27017/neurotrackai'),
 

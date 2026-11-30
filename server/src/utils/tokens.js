@@ -28,7 +28,9 @@ export const verifyRefreshToken = (token) => jwt.verify(token, env.jwtRefreshSec
  */
 export const refreshCookieOptions = (remember = true) => ({
   httpOnly: true,
-  sameSite: 'lax',
+  // In production the frontend (Vercel) and API (Render) are on different sites,
+  // so the cookie must be SameSite=None (which requires Secure).
+  sameSite: env.isProd ? 'none' : 'lax',
   secure: env.isProd,
   path: '/api/auth',
   ...(remember ? { maxAge: 30 * 24 * 60 * 60 * 1000 } : {}),
