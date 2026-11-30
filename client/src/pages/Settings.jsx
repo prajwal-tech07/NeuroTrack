@@ -6,6 +6,7 @@ import { useTheme } from '../context/ThemeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { PageHeader, Spinner, Toggle } from '../components/ui.jsx';
 import { LANGUAGES, formatDate, formatTime } from '../utils/format.js';
+import { useLang } from '../context/LangContext.jsx';
 
 const DATE_FORMATS = [
   { value: 'dd/mm/yyyy', label: 'dd/mm/yyyy' },
@@ -137,6 +138,7 @@ export default function Settings() {
   const { setTheme } = useTheme();
   const toast = useToast();
   const navigate = useNavigate();
+  const t = useLang();
 
   const [settings, setSettings] = useState(user?.settings || {});
   const [saving, setSaving] = useState(false);
@@ -192,19 +194,19 @@ export default function Settings() {
   return (
     <>
       <PageHeader
-        title="Settings"
-        subtitle="Manage your preferences and account settings."
+        title={t.settings_title}
+        subtitle={t.settings_subtitle}
         actions={
           saving ? (
             <span className="inline-flex items-center gap-2 text-xs muted">
-              <Spinner className="h-3.5 w-3.5" /> Saving…
+              <Spinner className="h-3.5 w-3.5" /> {t.settings_saving}
             </span>
           ) : null
         }
       />
 
-      <Section title="General">
-        <Row label="Dark Mode" description="Switches the whole app to a dark palette.">
+      <Section title={t.section_general}>
+        <Row label={t.label_dark_mode} description={t.desc_dark_mode}>
           <Toggle
             checked={Boolean(settings.darkMode)}
             onChange={(v) => update({ darkMode: v })}
@@ -213,10 +215,10 @@ export default function Settings() {
         </Row>
       </Section>
 
-      <Section title="Notifications">
+      <Section title={t.section_notifications}>
         <Row
-          label="Email Notifications"
-          description="Monthly report summaries and account emails."
+          label={t.label_email_notif}
+          description={t.desc_email_notif}
         >
           <Toggle
             checked={Boolean(settings.emailNotifications)}
@@ -225,8 +227,8 @@ export default function Settings() {
           />
         </Row>
         <Row
-          label="Weekly Reminder"
-          description="A nudge when your next assessment becomes due."
+          label={t.label_weekly_reminder}
+          description={t.desc_weekly_reminder}
         >
           <Toggle
             checked={Boolean(settings.weeklyReminder)}
@@ -237,13 +239,13 @@ export default function Settings() {
         </Row>
         {!settings.emailNotifications && (
           <p className="pt-3 text-xs text-risk-mild">
-            Weekly reminders need email notifications switched on.
+            {t.warn_weekly_reminder}
           </p>
         )}
       </Section>
 
-      <Section title="Preferences">
-        <Row label="Language" description="Interface language.">
+      <Section title={t.section_preferences}>
+        <Row label={t.label_language} description={t.desc_language}>
           <select
             className="input !w-auto !py-2 text-sm"
             value={settings.language || 'en'}
@@ -256,7 +258,7 @@ export default function Settings() {
             ))}
           </select>
         </Row>
-        <Row label="Date Format" description={`Preview: ${formatDate(now, settings.dateFormat)}`}>
+        <Row label={t.label_date_format} description={`${t.preview}: ${formatDate(now, settings.dateFormat)}`}>
           <select
             className="input !w-auto !py-2 text-sm"
             value={settings.dateFormat || 'dd/mm/yyyy'}
@@ -269,7 +271,7 @@ export default function Settings() {
             ))}
           </select>
         </Row>
-        <Row label="Time Format" description={`Preview: ${formatTime(now, settings.timeFormat)}`}>
+        <Row label={t.label_time_format} description={`${t.preview}: ${formatTime(now, settings.timeFormat)}`}>
           <select
             className="input !w-auto !py-2 text-sm"
             value={settings.timeFormat || '12h'}
@@ -286,18 +288,18 @@ export default function Settings() {
 
       <ResearchSection user={user} patchUser={patchUser} toast={toast} />
 
-      <Section title="Account">
-        <Row label="Sign out" description="End this session on this device.">
+      <Section title={t.section_account}>
+        <Row label={t.label_sign_out} description={t.desc_sign_out}>
           <button onClick={handleLogout} className="btn-ghost border border-slate-200 !py-2 text-risk-high dark:border-slate-700">
-            Logout
+            {t.btn_logout}
           </button>
         </Row>
         <Row
-          label="Delete account"
-          description="Permanently removes your profile, every assessment and every report."
+          label={t.label_delete_account}
+          description={t.desc_delete_account}
         >
           <button onClick={() => setShowDelete(true)} className="btn-ghost !py-2 text-risk-high">
-            Delete account
+            {t.btn_delete_account}
           </button>
         </Row>
       </Section>
@@ -306,13 +308,12 @@ export default function Settings() {
         <div className="fixed inset-0 z-[90] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-ink/50 backdrop-blur-sm" onClick={() => setShowDelete(false)} />
           <div className="relative w-full max-w-md animate-fade-up rounded-2xl bg-white p-7 shadow-card dark:bg-surface-cardDark">
-            <h3 className="text-lg font-extrabold text-risk-high">Delete your account?</h3>
+            <h3 className="text-lg font-extrabold text-risk-high">{t.delete_modal_title}</h3>
             <p className="mt-2 text-sm muted">
-              This permanently deletes your profile and every assessment and report. It cannot be
-              undone. Consider exporting your data from the Profile page first.
+              {t.delete_modal_body}
             </p>
             <label className="label mt-5" htmlFor="confirm-delete">
-              Type <span className="font-mono text-risk-high">DELETE</span> to confirm
+              {t.delete_modal_label}
             </label>
             <input
               id="confirm-delete"
@@ -323,7 +324,7 @@ export default function Settings() {
             />
             <div className="mt-6 flex justify-end gap-2">
               <button onClick={() => setShowDelete(false)} className="btn-ghost">
-                Cancel
+                {t.btn_cancel}
               </button>
               <button
                 onClick={deleteAccount}
@@ -331,7 +332,7 @@ export default function Settings() {
                 className="btn-danger"
               >
                 {deleting ? <Spinner className="h-4 w-4" /> : null}
-                Delete permanently
+                {t.btn_delete_permanently}
               </button>
             </div>
           </div>

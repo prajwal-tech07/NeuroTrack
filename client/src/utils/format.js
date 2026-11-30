@@ -1,13 +1,13 @@
 export const RISK_STYLES = {
   low: {
-    label: 'Low Risk',
+    label: 'Normal',
     text: 'text-risk-low',
     bg: 'bg-risk-low/10',
     border: 'border-risk-low/25',
     hex: '#16A34A',
   },
   mild: {
-    label: 'Mild Risk',
+    label: 'Low Risk',
     text: 'text-risk-mild',
     bg: 'bg-risk-mild/10',
     border: 'border-risk-mild/25',
@@ -33,7 +33,6 @@ export const MODULE_META = {
   voice: { label: 'Voice Analysis', short: 'Voice', color: '#5B2BD9', icon: 'mic' },
   face: { label: 'Facial Analysis', short: 'Face', color: '#16A34A', icon: 'face' },
   hand: { label: 'Hand Movement', short: 'Hand', color: '#F59E0B', icon: 'hand' },
-  gait: { label: 'Gait Analysis', short: 'Gait', color: '#2563EB', icon: 'walk' },
 };
 
 export const riskStyle = (level) => RISK_STYLES[level] || RISK_STYLES.low;

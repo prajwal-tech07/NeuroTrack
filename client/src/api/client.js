@@ -5,7 +5,9 @@
  * httpOnly cookie the browser sends automatically to /api/auth/refresh.
  */
 
-const BASE = '/api';
+// In production, VITE_API_URL points to the Render backend (e.g. https://neurotrackai-api.onrender.com)
+// In dev, it's empty so the Vite proxy handles /api → localhost:5000
+const BASE = import.meta.env.VITE_API_URL ? `${import.meta.env.VITE_API_URL}/api` : '/api';
 
 let accessToken = null;
 let onUnauthorized = () => {};

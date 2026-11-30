@@ -25,8 +25,8 @@ import { MODULE_META, formatDate, formatTime, scoreColor } from '../utils/format
 
 const RISK_FILTERS = [
   { value: '', label: 'All risk levels' },
-  { value: 'low', label: 'Low Risk' },
-  { value: 'mild', label: 'Mild Risk' },
+  { value: 'low', label: 'Normal' },
+  { value: 'mild', label: 'Low Risk' },
   { value: 'moderate', label: 'Moderate Risk' },
   { value: 'high', label: 'High Risk' },
 ];
@@ -188,7 +188,6 @@ export default function History() {
                     <th className="px-4 py-4">Voice</th>
                     <th className="px-4 py-4">Face</th>
                     <th className="px-4 py-4">Hand</th>
-                    <th className="px-4 py-4">Gait</th>
                     <th className="px-4 py-4">Overall</th>
                     <th className="px-4 py-4">Risk Level</th>
                     <th className="px-6 py-4 text-right">Actions</th>
@@ -205,7 +204,7 @@ export default function History() {
                           {formatTime(a.completedAt, settings.timeFormat)}
                         </p>
                       </td>
-                      {['voice', 'face', 'hand', 'gait'].map((key) => (
+                      {['voice', 'face', 'hand'].map((key) => (
                         <td key={key} className="px-4 py-4">
                           {a[key]?.completed ? (
                             <span className="font-semibold" style={{ color: scoreColor(a[key].score) }}>

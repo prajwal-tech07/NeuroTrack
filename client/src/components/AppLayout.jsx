@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import { initialsOf } from '../utils/format.js';
+import { useLang } from '../context/LangContext.jsx';
 import { Logo, PageLoader } from './ui.jsx';
 import {
   IconAssessment,
@@ -55,6 +56,16 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const t = useLang();
+
+  const NAV = [
+    { to: '/dashboard', label: t.nav_dashboard, icon: IconDashboard },
+    { to: '/assessment', label: t.nav_assessment, icon: IconAssessment },
+    { to: '/reports', label: t.nav_reports, icon: IconReports },
+    { to: '/history', label: t.nav_history, icon: IconHistory },
+    { to: '/profile', label: t.nav_profile, icon: IconProfile },
+    { to: '/settings', label: t.nav_settings, icon: IconSettings },
+  ];
 
   // Close the drawer whenever the route changes.
   useEffect(() => setMobileOpen(false), [location.pathname]);
@@ -87,7 +98,7 @@ export default function AppLayout() {
           className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-slate-500 transition-all hover:bg-risk-high/10 hover:text-risk-high dark:text-slate-400"
         >
           <IconLogout className="h-[18px] w-[18px]" />
-          Logout
+          {t.nav_logout}
         </button>
       </nav>
 
