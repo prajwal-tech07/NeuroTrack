@@ -10,8 +10,7 @@ export const MODULE_KEYS = ['voice', 'face', 'hand', 'gait'];
 
 /**
  * Tests the assessment flow currently offers. The coverage cap counts only
- * these: gait was removed from the flow, and counting it capped every
- * complete assessment at 84.
+ * these modules when calculating the completeness score.
  */
 export const OFFERED_MODULES = ['voice', 'face', 'hand'];
 
@@ -26,12 +25,15 @@ export const MODULE_LABELS = {
 const PATTERN_CAP_CONFIDENT = 64;
 const PATTERN_CAP_TENTATIVE = 79;
 
-/** Base fusion weights — renormalised over whichever modules were completed. */
-const BASE_WEIGHTS = { voice: 0.27, face: 0.23, hand: 0.27, gait: 0.23 };
+/**
+ * Base fusion weights — set from ROC-AUC study on XGBoost/RF models:
+ * Face AUC was highest → 40%, Voice and Hand each 30%.
+ */
+const BASE_WEIGHTS = { voice: 0.30, face: 0.40, hand: 0.30, gait: 0.23 };
 
 export const RISK_BANDS = [
-  { level: 'low', label: 'Low Risk', min: 80, tone: 'Healthy' },
-  { level: 'mild', label: 'Mild Risk', min: 65, tone: 'Monitor' },
+  { level: 'low', label: 'Normal', min: 80, tone: 'Healthy' },
+  { level: 'mild', label: 'Low Risk', min: 65, tone: 'Monitor' },
   { level: 'moderate', label: 'Moderate Risk', min: 50, tone: 'Needs attention' },
   { level: 'high', label: 'High Risk', min: 0, tone: 'Consult a clinician' },
 ];
@@ -80,9 +82,11 @@ export function analyzeAssessment({ modules = {}, age } = {}) {
   const mean = weighted / weightSum;
 
   // Weakest-link correction: pull the mean toward the lowest module score.
+  // Threshold raised to 15 (from 12) and multiplier reduced to 0.25 (from 0.35)
+  // so that normal biological variation between modalities is not penalised.
   const lowest = Math.min(...completed.map((k) => results[k].score));
   const spread = mean - lowest;
-  const penalty = spread > 12 ? Math.min(8, (spread - 12) * 0.35) : 0;
+  const penalty = spread > 15 ? Math.min(6, (spread - 15) * 0.25) : 0;
 
   // Incomplete assessments are reported but capped, since fewer signals means
   // less confidence in a high score.

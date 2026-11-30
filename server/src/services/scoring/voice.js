@@ -78,8 +78,8 @@ export const R = {
   hnr: { good: 15, bad: 6 },
   pauses: { good: 0.37, bad: 0.65 },
   rate: { lo: 2.2, hi: 4.5, badLo: 1.0, badHi: 7.0 },
-  phonation: { good: 5.5, bad: 2.0 },
-  loudness: { good: 0.62, bad: 1.5 },
+  phonation: { good: 4.5, bad: 2.0 },
+  loudness: { good: 0.70, bad: 1.6 },
 };
 
 /** Praat cycle-level measures from the voice model, in display units. */

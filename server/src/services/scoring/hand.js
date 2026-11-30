@@ -49,14 +49,14 @@ export function scoreHand(raw = {}) {
   // and drift < 0.65 palm lengths (90th pct) over a hold. The previous limits
   // (4 Hz, 0.02 drift...) were stricter than what normal hands do on camera.
   const speed = scoreHigherIsBetter(f.tapFrequencyHz, 2.2, 0.8);
-  const amplitude = scoreHigherIsBetter(f.tapAmplitudeMean, 0.6, 0.15);
-  const decay = scoreLowerIsBetter(f.tapAmplitudeDecay, 0.3, 0.7);
+  const amplitude = scoreHigherIsBetter(f.tapAmplitudeMean, 0.50, 0.12);
+  const decay = scoreLowerIsBetter(f.tapAmplitudeDecay, 0.38, 0.75);
   // Rhythm and hesitations barely differ between normal and impaired hands on
-  // camera (normal 90th pct: CV 0.70, 5 hesitations): lenient and lightly weighted.
-  const rhythm = scoreLowerIsBetter(f.tapIntervalCv, 0.6, 1.2);
-  const hesitation = scoreLowerIsBetter(f.tapHesitations, 5, 10);
-  const tremorPower = scoreLowerIsBetter(f.tremorPowerRatio, 0.12, 0.55);
-  const steadiness = scoreLowerIsBetter(f.holdDriftPx, 0.4, 1.1);
+  // camera (normal 90th pct: CV 0.70, 6 hesitations): lenient and lightly weighted.
+  const rhythm = scoreLowerIsBetter(f.tapIntervalCv, 0.70, 1.3);
+  const hesitation = scoreLowerIsBetter(f.tapHesitations, 6, 12);
+  const tremorPower = scoreLowerIsBetter(f.tremorPowerRatio, 0.15, 0.58);
+  const steadiness = scoreLowerIsBetter(f.holdDriftPx, 0.55, 1.2);
 
   // A dominant frequency in the 4-6 Hz rest-tremor band is the concerning
   // pattern; physiological tremor sits higher (8-12 Hz) and is unremarkable.
@@ -66,7 +66,7 @@ export function scoreHand(raw = {}) {
     ? 100
     : isNum(f.tremorPeakHz) && isNum(f.tremorPowerRatio)
       ? f.tremorPeakHz >= 3.5 && f.tremorPeakHz <= 6.5
-        ? scoreLowerIsBetter(f.tremorPowerRatio, 0.08, 0.4)
+        ? scoreLowerIsBetter(f.tremorPowerRatio, 0.10, 0.45)
         : 100
       : null;
 
@@ -86,7 +86,7 @@ export function scoreHand(raw = {}) {
       value: f.tapAmplitudeMean,
       unit: '',
       score: amplitude,
-      normal: '> 0.60',
+      normal: '> 0.50',
       note: 'How wide the thumb and index finger separate.',
     }),
     indicator({
@@ -95,7 +95,7 @@ export function scoreHand(raw = {}) {
       value: f.tapAmplitudeDecay,
       unit: '',
       score: decay,
-      normal: '< 0.30',
+      normal: '< 0.38',
       note: 'Taps shrinking over the trial (sequence effect).',
     }),
     indicator({
@@ -104,7 +104,7 @@ export function scoreHand(raw = {}) {
       value: f.tapIntervalCv,
       unit: '',
       score: rhythm,
-      normal: '< 0.60',
+      normal: '< 0.70',
       note: 'Variability between successive taps.',
     }),
     indicator({
@@ -113,7 +113,7 @@ export function scoreHand(raw = {}) {
       value: f.tapHesitations,
       unit: '',
       score: hesitation,
-      normal: '<= 5',
+      normal: '<= 6',
       note: 'Momentary freezing during tapping.',
     }),
     indicator({
@@ -131,7 +131,7 @@ export function scoreHand(raw = {}) {
       value: f.tremorPowerRatio,
       unit: '',
       score: tremorPower,
-      normal: '< 0.12',
+      normal: '< 0.15',
       note: 'Share of hand motion energy that is oscillatory.',
     }),
     indicator({
@@ -140,7 +140,7 @@ export function scoreHand(raw = {}) {
       value: f.holdDriftPx,
       unit: '',
       score: steadiness,
-      normal: '< 0.40',
+      normal: '< 0.55',
       note: 'Slow drift while holding the hand out (palm lengths).',
     }),
   ];

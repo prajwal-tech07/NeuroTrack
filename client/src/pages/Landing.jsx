@@ -170,7 +170,7 @@ export default function Landing() {
             <div className="pointer-events-none absolute -bottom-5 -left-5 hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-card sm:block dark:border-slate-800 dark:bg-surface-cardDark">
               <p className="text-[10px] font-semibold uppercase tracking-wide muted">Overall score</p>
               <p className="text-2xl font-extrabold text-risk-low">82%</p>
-              <p className="text-[10px] font-semibold text-risk-low">Low Risk</p>
+              <p className="text-[10px] font-semibold text-risk-low">Normal</p>
             </div>
           </div>
         </div>
